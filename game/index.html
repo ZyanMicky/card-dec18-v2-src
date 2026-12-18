@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astral Gambit — Resonance Card Duel</title>
+<link rel="stylesheet" href="src/table.css">
+<link rel="stylesheet" href="src/cards.css">
+</head>
+<body>
+<main id="stage" aria-label="Astral Gambit resonance card duel">
+  <canvas id="fx-canvas" width="1280" height="720"></canvas>
+
+  <header id="topbar">
+    <div id="brand"><span id="brand-star">✦</span> ASTRAL GAMBIT</div>
+    <div id="ladder" aria-label="Opponent ladder"></div>
+    <div id="top-actions">
+      <button id="help-btn" type="button">? HELP</button>
+      <button id="pause-btn" type="button">❚❚ PAUSE</button>
+      <button id="sound-btn" type="button">♪ SOUND</button>
+    </div>
+  </header>
+
+  <section id="enemy-zone">
+    <div id="enemy-portrait" aria-hidden="true"><div id="enemy-face"></div><div id="enemy-aura"></div></div>
+    <div id="enemy-info">
+      <div id="enemy-name">MIRA THE EMBERLING</div>
+      <div id="enemy-title">Keeper of the First Flame · Duel 1 of 5</div>
+      <div class="hp-row"><span class="hp-label">ENEMY HP</span><div class="hp-bar enemy"><div id="enemy-hp-fill"></div><span id="enemy-hp-text">48 / 48</span></div><span id="enemy-block" class="block-chip">🛡 0</span></div>
+      <div id="intent">⚔ INTENT: Strike for 7 — block or finish her first!</div>
+    </div>
+    <div id="enemy-hand" aria-label="Opponent hand"></div>
+  </section>
+
+  <section id="mid-zone">
+    <div id="deck-pile" class="pile"><div class="pile-card">✦</div><span id="deck-count">DECK 19</span></div>
+    <div id="combo-banner"><div id="combo-title">RESONANCE ×1</div><div id="combo-sub">Chain the same suit: +3 power per link</div></div>
+    <div id="played-slot" aria-label="Last played card"></div>
+    <div id="discard-pile" class="pile"><div class="pile-card dim">✧</div><span id="discard-count">DISCARD 0</span></div>
+    <div id="log" aria-live="polite"></div>
+  </section>
+
+  <section id="player-zone">
+    <div id="player-info">
+      <div id="player-name">YOU · SKY DUELIST</div>
+      <div class="hp-row"><span class="hp-label">YOUR HP</span><div class="hp-bar player"><div id="player-hp-fill"></div><span id="player-hp-text">60 / 60</span></div><span id="player-block" class="block-chip">🛡 0</span></div>
+      <div id="energy-row"><span id="energy-label">ENERGY</span><div id="energy-pips"></div><span id="turn-label">TURN 1</span></div>
+      <button id="end-turn" type="button">END TURN ▶<small>Space</small></button>
+    </div>
+    <div id="hand" aria-label="Your hand"></div>
+  </section>
+
+  <div id="damage-layer"></div>
+
+  <section id="title-screen" class="overlay">
+    <div class="panel title-panel">
+      <div id="title-kicker">24 CARDS · 4 SUITS · 5 DUELISTS · 1 CHAMPION</div>
+      <h1>ASTRAL<br>GAMBIT</h1>
+      <p id="title-sub">Chain <b>EMBER 🔥</b>, <b>TIDE 🌊</b>, <b>THORN 🌿</b> and <b>STAR ✦</b> cards into
+      <b>RESONANCE combos</b>. Read the enemy intent, spend energy wisely, and climb the ladder.</p>
+      <div id="title-ladder"></div>
+      <button id="start-btn" type="button">▶ START DUEL 1</button>
+      <div id="title-keys">Click a card or press <b>1–5</b> · <b>Space</b> end turn · <b>H</b> help · <b>P</b> pause</div>
+    </div>
+  </section>
+
+  <section id="help-screen" class="overlay hidden">
+    <div class="panel">
+      <h2>HOW TO DUEL</h2>
+      <ul>
+        <li><b>Energy</b> refills each turn (3, growing to 5). Cards cost the number in the corner gem.</li>
+        <li><b>Resonance:</b> play cards of the <b>same suit</b> back-to-back — each link adds <b>+3 power</b> and raises the multiplier banner.</li>
+        <li><b>Intent:</b> the enemy telegraphs its next move. Block before a big strike, race before a heal.</li>
+        <li><b>Block 🛡</b> absorbs damage, then fades at the start of your next turn.</li>
+        <li>Beat all <b>5 duelists</b>. HP carries over (+14 heal between duels), so win clean.</li>
+      </ul>
+      <button id="help-close" type="button">BACK TO THE TABLE</button>
+    </div>
+  </section>
+
+  <section id="pause-screen" class="overlay hidden">
+    <div class="panel small"><h2>PAUSED</h2><p>The cards hold their breath.</p>
+    <button id="resume-btn" type="button">▶ RESUME</button>
+    <button id="restart-btn" type="button">↻ RESTART LADDER</button></div>
+  </section>
+
+  <section id="end-screen" class="overlay hidden">
+    <div class="panel">
+      <div id="end-kicker">DUEL WON</div>
+      <h2 id="end-title">VICTORY!</h2>
+      <div id="end-stats"></div>
+      <button id="next-btn" type="button">▶ NEXT DUEL</button>
+      <button id="rematch-btn" type="button">↻ REMATCH</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
