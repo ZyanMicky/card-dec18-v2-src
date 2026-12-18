@@ -1,0 +1,46 @@
+/* cards.css — big readable duel cards, suit art and hand motion. */
+.card {
+  position: relative; width: 168px; height: 238px; border-radius: 18px; flex: none; cursor: pointer; user-select: none;
+  border: 4px solid var(--suit); color: #fff; overflow: hidden;
+  background: linear-gradient(165deg, var(--suit) 0%, var(--deep) 46%, #0d0522 100%);
+  box-shadow: 0 14px 28px rgba(0,0,0,.65), inset 0 0 0 3px rgba(255,255,255,.25), inset 0 -34px 44px rgba(0,0,0,.5);
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+  animation: dealIn .45s cubic-bezier(.2,1.4,.4,1) backwards;
+}
+@keyframes dealIn { from { transform: translateY(90px) rotate(7deg) scale(.8); opacity: 0; } to { transform: none; opacity: 1; } }
+.card:hover, .card.focused { transform: translateY(-34px) rotate(-1deg) scale(1.07); z-index: 9;
+  box-shadow: 0 26px 44px rgba(0,0,0,.7), 0 0 34px var(--glow), inset 0 0 0 3px #fff; }
+.card.unaffordable { filter: grayscale(.75) brightness(.62); cursor: not-allowed; }
+.card.unaffordable:hover { transform: translateY(-8px); }
+.card.chain-next { outline: 4px solid #ffd76a; outline-offset: 3px; }
+.card .cost {
+  position: absolute; top: 8px; left: 8px; width: 46px; height: 46px; border-radius: 50%; z-index: 3;
+  display: grid; place-items: center; font-size: 27px; font-weight: 900; color: #5b3600;
+  background: radial-gradient(circle at 35% 30%, #fff8cf, #ffb52a 68%, #d97706); border: 3px solid #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,.55), 0 0 16px rgba(255,190,0,.8);
+}
+.card .suit-tag {
+  position: absolute; top: 12px; right: 10px; z-index: 3; font-size: 15px; font-weight: 900; letter-spacing: 1px;
+  background: rgba(0,0,0,.55); border: 2px solid rgba(255,255,255,.7); border-radius: 999px; padding: 3px 10px;
+}
+.card .art { position: absolute; top: 40px; left: 0; right: 0; height: 88px; display: grid; place-items: center; }
+.card .art .halo { position: absolute; width: 104px; height: 104px; border-radius: 50%;
+  background: radial-gradient(circle, var(--glow) 0%, transparent 68%); opacity: .85; }
+.card .art .glyph { position: relative; font-size: 76px; filter: drop-shadow(0 8px 10px rgba(0,0,0,.65)); }
+.card .art .shape { position: absolute; right: 16px; bottom: 2px; font-size: 30px; color: var(--glow); text-shadow: 0 2px 4px #000; }
+.card .name { position: absolute; top: 130px; left: 8px; right: 8px; text-align: center; font-size: 21px; font-weight: 900;
+  letter-spacing: .4px; text-shadow: 0 2px 4px #000; line-height: 1.05; }
+.card .power-row { position: absolute; top: 156px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
+.card .power { font-size: 26px; line-height: 1.15; font-weight: 900; background: rgba(0,0,0,.62); border: 2px solid #fff; border-radius: 12px; padding: 1px 14px; text-shadow: 0 2px 3px #000; }
+.card .power small { font-size: 13px; letter-spacing: 1px; color: #ffd76a; }
+.card .text { position: absolute; bottom: 7px; left: 36px; right: 6px; text-align: center; font-size: 14.5px; font-weight: 800;
+  line-height: 1.12; color: #fff; text-shadow: 0 2px 3px #000; }
+.card .key-hint { position: absolute; bottom: 8px; left: 8px; width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center;
+  font-size: 14px; font-weight: 900; background: rgba(255,255,255,.9); color: #1b0b38; }
+.card.mini { width: 118px; height: 132px; cursor: default; animation: playedIn .5s cubic-bezier(.2,1.5,.4,1); }
+.card.mini:hover { transform: rotate(-2deg) scale(1.04); }
+.card.mini .art { top: 26px; height: 62px; } .card.mini .art .glyph { font-size: 46px; }
+.card.mini .name { top: 90px; font-size: 16px; } .card.mini .text, .card.mini .power-row, .card.mini .key-hint, .card.mini .suit-tag { display: none; }
+.card.mini .cost { width: 34px; height: 34px; font-size: 20px; }
+@keyframes playedIn { from { transform: translateY(120px) scale(.6) rotate(9deg); opacity: 0; } to { transform: rotate(-2deg); opacity: 1; } }
+.fly-card { position: absolute; z-index: 46; pointer-events: none; transition: all .42s cubic-bezier(.3,1.3,.5,1); }
